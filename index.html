@@ -1,0 +1,1832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design Brief | BOX3 Projects</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --black: #0f0f0f;
+            --grey-900: #1a1a1a;
+            --grey-800: #262626;
+            --grey-700: #404040;
+            --grey-600: #525252;
+            --grey-500: #737373;
+            --grey-400: #a3a3a3;
+            --grey-300: #d4d4d4;
+            --grey-200: #e5e5e5;
+            --grey-100: #f5f5f5;
+            --grey-50: #fafafa;
+            --white: #ffffff;
+            
+            --shadow-xs: 0 1px 2px rgba(0,0,0,0.05);
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+            --shadow-md: 0 4px 6px rgba(0,0,0,0.07), 0 2px 4px rgba(0,0,0,0.06);
+            --shadow-lg: 0 10px 15px rgba(0,0,0,0.08), 0 4px 6px rgba(0,0,0,0.05);
+            --shadow-xl: 0 20px 25px rgba(0,0,0,0.1), 0 10px 10px rgba(0,0,0,0.04);
+            
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 20px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+            background: var(--grey-100);
+            color: var(--grey-700);
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        /* Cover */
+        .cover {
+            background: var(--black);
+            color: var(--white);
+            padding: 6rem 2rem;
+            text-align: center;
+            min-height: 70vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cover::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255,255,255,0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255,255,255,0.02) 0%, transparent 40%);
+        }
+
+        .cover-content {
+            position: relative;
+            max-width: 700px;
+        }
+
+        .cover-badge {
+            display: inline-block;
+            background: var(--grey-800);
+            border: 1px solid var(--grey-700);
+            padding: 0.5rem 1.25rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            color: var(--grey-300);
+        }
+
+        .cover h1 {
+            font-size: clamp(2.25rem, 5vw, 3.5rem);
+            font-weight: 700;
+            line-height: 1.15;
+            margin-bottom: 1rem;
+            letter-spacing: -0.03em;
+        }
+
+        .cover-subtitle {
+            font-size: 1.1rem;
+            color: var(--grey-400);
+            margin-bottom: 3rem;
+        }
+
+        .cover-meta {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--grey-800);
+        }
+
+        .meta-item {
+            text-align: center;
+        }
+
+        .meta-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--grey-500);
+            margin-bottom: 0.25rem;
+        }
+
+        .meta-value {
+            font-weight: 600;
+            color: var(--white);
+        }
+
+        .meta-value a {
+            color: var(--white);
+            text-decoration: none;
+        }
+
+        /* Container */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Table of Contents */
+        .toc {
+            background: var(--white);
+            margin: -3rem auto 3rem;
+            max-width: 900px;
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-xl);
+            padding: 2.5rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .toc h2 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--black);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .toc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.5rem;
+        }
+
+        .toc-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.6rem 0.75rem;
+            border-radius: var(--radius-sm);
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .toc-item:hover {
+            background: var(--grey-100);
+        }
+
+        .toc-num {
+            width: 24px;
+            height: 24px;
+            background: var(--grey-100);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--grey-600);
+            flex-shrink: 0;
+        }
+
+        .toc-item:hover .toc-num {
+            background: var(--black);
+            color: var(--white);
+        }
+
+        .toc-text {
+            font-size: 0.85rem;
+            color: var(--grey-600);
+        }
+
+        /* Section */
+        .section {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-md);
+            padding: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-num {
+            width: 36px;
+            height: 36px;
+            background: var(--black);
+            color: var(--white);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .section-title {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--black);
+            letter-spacing: -0.02em;
+        }
+
+        .section p {
+            color: var(--grey-600);
+            margin-bottom: 1rem;
+        }
+
+        .section p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Info Box */
+        .info-box {
+            background: var(--grey-50);
+            border: 1px solid var(--grey-200);
+            border-radius: var(--radius-md);
+            padding: 1.25rem 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .info-box h4 {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--black);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .info-box p {
+            font-size: 0.9rem;
+            color: var(--grey-600);
+            margin: 0;
+        }
+
+        /* Highlight Box */
+        .highlight-box {
+            background: linear-gradient(135deg, var(--grey-900) 0%, var(--black) 100%);
+            color: var(--white);
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .highlight-box h4 {
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .highlight-box p, .highlight-box li {
+            font-size: 0.9rem;
+            color: var(--grey-300);
+            margin: 0;
+        }
+
+        .highlight-box ul {
+            list-style: none;
+            margin-top: 0.75rem;
+        }
+
+        .highlight-box li {
+            padding: 0.35rem 0;
+            padding-left: 1.25rem;
+            position: relative;
+        }
+
+        .highlight-box li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--grey-500);
+        }
+
+        /* Two Column */
+        .two-col {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        @media (max-width: 700px) {
+            .two-col {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .col-card {
+            background: var(--grey-50);
+            border: 1px solid var(--grey-200);
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+        }
+
+        .col-title {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--grey-500);
+            margin-bottom: 1rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--grey-200);
+        }
+
+        .item {
+            padding: 0.85rem 0;
+            border-bottom: 1px solid var(--grey-200);
+        }
+
+        .item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .item:first-of-type {
+            padding-top: 0;
+        }
+
+        .item h4 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--black);
+            margin-bottom: 0.2rem;
+        }
+
+        .item p {
+            font-size: 0.85rem;
+            color: var(--grey-500);
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        .objective {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+
+        .objective-num {
+            width: 22px;
+            height: 22px;
+            background: var(--black);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 700;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        /* Card Grid */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .card {
+            background: var(--grey-50);
+            border: 1px solid var(--grey-200);
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            transition: all 0.25s ease;
+        }
+
+        .card:hover {
+            border-color: var(--grey-300);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+
+        .card h5 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--black);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card p {
+            font-size: 0.85rem;
+            color: var(--grey-600);
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        /* Scope Card */
+        .scope-card {
+            background: var(--grey-50);
+            border: 1px solid var(--grey-200);
+            border-radius: var(--radius-lg);
+            padding: 1.75rem;
+            margin-bottom: 1rem;
+            transition: all 0.25s ease;
+        }
+
+        .scope-card:hover {
+            border-color: var(--grey-300);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .scope-card:last-child {
+            margin-bottom: 0;
+        }
+
+        .scope-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .scope-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--black);
+            color: var(--white);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .scope-icon svg {
+            width: 22px;
+            height: 22px;
+            stroke: var(--white);
+            stroke-width: 2;
+            fill: none;
+        }
+
+        .scope-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--black);
+            margin-bottom: 0.2rem;
+        }
+
+        .scope-subtitle {
+            font-size: 0.85rem;
+            color: var(--grey-500);
+        }
+
+        .deliverables {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 0.6rem;
+        }
+
+        .deliverable {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.6rem;
+            padding: 0.65rem 0.85rem;
+            background: var(--white);
+            border: 1px solid var(--grey-200);
+            border-radius: var(--radius-sm);
+            font-size: 0.82rem;
+            color: var(--grey-600);
+            transition: all 0.2s ease;
+        }
+
+        .deliverable:hover {
+            border-color: var(--grey-300);
+            background: var(--white);
+        }
+
+        .deliverable-check {
+            width: 16px;
+            height: 16px;
+            background: var(--black);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .deliverable-check svg {
+            width: 9px;
+            height: 9px;
+            stroke: var(--white);
+            stroke-width: 3;
+        }
+
+        .deliverable strong {
+            color: var(--black);
+            font-weight: 600;
+        }
+
+        /* Inspiration */
+        .inspiration-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        @media (max-width: 700px) {
+            .inspiration-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .inspiration-card {
+            background: var(--grey-50);
+            border: 1px solid var(--grey-200);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            transition: all 0.25s ease;
+        }
+
+        .inspiration-card:hover {
+            border-color: var(--grey-300);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+
+        .inspiration-header {
+            background: var(--black);
+            color: var(--white);
+            padding: 1rem 1.25rem;
+        }
+
+        .inspiration-header h5 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 0.15rem;
+        }
+
+        .inspiration-url {
+            font-size: 0.75rem;
+            color: var(--grey-400);
+        }
+
+        .inspiration-body {
+            padding: 1.25rem;
+        }
+
+        .inspiration-body p {
+            font-size: 0.85rem;
+            color: var(--grey-600);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .inspiration-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .tag {
+            background: var(--grey-200);
+            padding: 0.25rem 0.6rem;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--grey-600);
+        }
+
+        .inspiration-link {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--black);
+            text-decoration: none;
+        }
+
+        .inspiration-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        @media (max-width: 600px) {
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .feature-card {
+            background: var(--grey-50);
+            border: 1px solid var(--grey-200);
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+        }
+
+        .feature-card h4 {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--grey-500);
+            margin-bottom: 1rem;
+        }
+
+        .feature-list {
+            list-style: none;
+        }
+
+        .feature-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.6rem;
+            padding: 0.45rem 0;
+            font-size: 0.85rem;
+            color: var(--grey-600);
+        }
+
+        .feature-list li::before {
+            content: '✓';
+            color: var(--black);
+            font-weight: 700;
+            font-size: 0.8rem;
+        }
+
+        /* Values Table */
+        .values-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+        }
+
+        .values-table th {
+            background: var(--black);
+            color: var(--white);
+            padding: 0.85rem 1.25rem;
+            text-align: left;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .values-table th:last-child {
+            text-align: center;
+        }
+
+        .values-table td {
+            padding: 0.85rem 1.25rem;
+            border-bottom: 1px solid var(--grey-200);
+            font-size: 0.85rem;
+        }
+
+        .values-table td:first-child {
+            font-weight: 600;
+            color: var(--black);
+        }
+
+        .values-table td:last-child {
+            text-align: center;
+            color: var(--grey-500);
+        }
+
+        .values-table tr:nth-child(even) td {
+            background: var(--grey-50);
+        }
+
+        .values-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Q&A Table */
+        .qa-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            margin: 1.5rem 0;
+        }
+
+        .qa-item {
+            background: var(--grey-50);
+            border: 1px solid var(--grey-200);
+            border-radius: var(--radius-md);
+            padding: 1.25rem 1.5rem;
+            transition: all 0.2s ease;
+        }
+
+        .qa-item:hover {
+            border-color: var(--grey-300);
+            background: var(--white);
+        }
+
+        .qa-label {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--grey-500);
+            margin-bottom: 0.4rem;
+        }
+
+        .qa-value {
+            font-size: 0.9rem;
+            color: var(--grey-700);
+            line-height: 1.6;
+        }
+
+        /* Competitor List */
+        .competitor-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 0.6rem;
+            margin: 1.5rem 0;
+        }
+
+        .competitor-item {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: var(--grey-50);
+            border: 1px solid var(--grey-200);
+            padding: 0.85rem 1rem;
+            border-radius: var(--radius-md);
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--grey-700);
+            transition: all 0.2s ease;
+        }
+
+        .competitor-item:hover {
+            border-color: var(--grey-300);
+            background: var(--white);
+            transform: translateX(4px);
+        }
+
+        .competitor-item::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: var(--black);
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        /* Note */
+        .note {
+            background: var(--grey-50);
+            border-left: 3px solid var(--grey-300);
+            padding: 0.85rem 1rem;
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            font-size: 0.82rem;
+            color: var(--grey-500);
+            margin-top: 1rem;
+        }
+
+        .note strong {
+            color: var(--grey-700);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--black);
+            color: var(--white);
+            padding: 3rem 2rem;
+            text-align: center;
+            margin-top: 1.5rem;
+            border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+        }
+
+        .footer-message {
+            font-size: 1.1rem;
+            color: var(--grey-400);
+            max-width: 550px;
+            margin: 0 auto 2rem;
+            line-height: 1.6;
+        }
+
+        .footer-divider {
+            width: 50px;
+            height: 2px;
+            background: var(--grey-800);
+            margin: 0 auto 2rem;
+        }
+
+        .contact-grid {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .contact-card {
+            background: var(--grey-900);
+            border: 1px solid var(--grey-800);
+            padding: 1rem 1.5rem;
+            border-radius: var(--radius-md);
+            min-width: 160px;
+        }
+
+        .contact-label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--grey-600);
+            margin-bottom: 0.2rem;
+        }
+
+        .contact-value {
+            font-weight: 600;
+        }
+
+        .contact-value a {
+            color: var(--white);
+            text-decoration: none;
+        }
+
+        .contact-value a:hover {
+            text-decoration: underline;
+        }
+
+        .footer-brand {
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--grey-800);
+        }
+
+        .footer-logo {
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .footer-link {
+            font-size: 0.8rem;
+            color: var(--grey-500);
+        }
+
+        /* Sub-heading helper */
+        .sub-heading {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--grey-500);
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        /* Personality tags */
+        .personality-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .personality-tag {
+            background: var(--black);
+            color: var(--white);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* Colour direction cards */
+        .colour-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        @media (max-width: 600px) {
+            .colour-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .colour-card {
+            background: var(--grey-50);
+            border: 1px solid var(--grey-200);
+            border-radius: var(--radius-md);
+            padding: 1.25rem;
+            text-align: center;
+        }
+
+        .colour-card h5 {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--black);
+            margin-bottom: 0.35rem;
+        }
+
+        .colour-card p {
+            font-size: 0.78rem;
+            color: var(--grey-500);
+            margin: 0;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Cover -->
+    <div class="cover">
+        <div class="cover-content">
+            <div class="cover-badge">UI Design Brief</div>
+            <h1>BOX3 Projects<br>Website Redesign</h1>
+            <p class="cover-subtitle">A comprehensive design brief for the creation of a modern, bold, and awards-worthy digital experience.</p>
+            <div class="cover-meta">
+                <div class="meta-item">
+                    <div class="meta-label">Client</div>
+                    <div class="meta-value">BOX3 Projects</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-label">Prepared by</div>
+                    <div class="meta-value">Autara Studio</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-label">Contact</div>
+                    <div class="meta-value"><a href="mailto:matt@autara.studio">matt@autara.studio</a></div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-label">Date</div>
+                    <div class="meta-value">February 2026</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-label">Status</div>
+                    <div class="meta-value">Confidential</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="container">
+        <div class="toc">
+            <h2>Contents</h2>
+            <div class="toc-grid">
+                <div class="toc-item"><span class="toc-num">01</span><span class="toc-text">Project Overview</span></div>
+                <div class="toc-item"><span class="toc-num">02</span><span class="toc-text">About the Client</span></div>
+                <div class="toc-item"><span class="toc-num">03</span><span class="toc-text">Current Site Problems</span></div>
+                <div class="toc-item"><span class="toc-num">04</span><span class="toc-text">Design Goals & Direction</span></div>
+                <div class="toc-item"><span class="toc-num">05</span><span class="toc-text">Visual Direction & Style</span></div>
+                <div class="toc-item"><span class="toc-num">06</span><span class="toc-text">Interactions & Animation</span></div>
+                <div class="toc-item"><span class="toc-num">07</span><span class="toc-text">Logo & Branding Constraints</span></div>
+                <div class="toc-item"><span class="toc-num">08</span><span class="toc-text">Site Structure</span></div>
+                <div class="toc-item"><span class="toc-num">09</span><span class="toc-text">Features & Integrations</span></div>
+                <div class="toc-item"><span class="toc-num">10</span><span class="toc-text">Client Values & Messaging</span></div>
+                <div class="toc-item"><span class="toc-num">11</span><span class="toc-text">Competitor Landscape</span></div>
+                <div class="toc-item"><span class="toc-num">12</span><span class="toc-text">Design Inspiration</span></div>
+                <div class="toc-item"><span class="toc-num">13</span><span class="toc-text">Client Questionnaire</span></div>
+                <div class="toc-item"><span class="toc-num">14</span><span class="toc-text">Deliverables</span></div>
+                <div class="toc-item"><span class="toc-num">15</span><span class="toc-text">Design Guidelines</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 01. Project Overview -->
+    <div class="container">
+        <div class="section">
+            <div class="section-header">
+                <div class="section-num">01</div>
+                <h2 class="section-title">Project Overview</h2>
+            </div>
+            <p>This design brief outlines the requirements, direction, and expectations for the complete redesign of the Box3 Projects website. The aim is to produce a modern, bold, and awards-worthy digital experience that clearly communicates what Box3 does, who they are, and why clients should work with them.</p>
+
+            <div class="info-box">
+                <h4>⚡ Design Quality Target</h4>
+                <p>Awwwards-worthy. The site should feel like a premium, award-level digital experience with GSAP animations, micro-interactions, and cinematic scroll-driven storytelling.</p>
+            </div>
+
+            <div class="two-col">
+                <div class="col-card">
+                    <div class="col-title">Project Details</div>
+                    <div class="item">
+                        <h4>Client</h4>
+                        <p>Box3 Projects</p>
+                    </div>
+                    <div class="item">
+                        <h4>Current Site</h4>
+                        <p>www.box3projects.co.uk</p>
+                    </div>
+                    <div class="item">
+                        <h4>Industry</h4>
+                        <p>Commercial Fit-Out & Construction</p>
+                    </div>
+                    <div class="item">
+                        <h4>Project Type</h4>
+                        <p>Full website redesign (design phase)</p>
+                    </div>
+                </div>
+                <div class="col-card">
+                    <div class="col-title">Primary Audience</div>
+                    <div class="item">
+                        <h4>Core</h4>
+                        <p>Architects, Designers, Project Managers</p>
+                    </div>
+                    <div class="item">
+                        <h4>Corporate</h4>
+                        <p>Law & Finance firms</p>
+                    </div>
+                    <div class="item">
+                        <h4>Brand / Retail</h4>
+                        <p>Fashion & lifestyle brands (Nike, Hugo Boss)</p>
+                    </div>
+                    <div class="item">
+                        <h4>Tone Requirement</h4>
+                        <p>Professional enough for corporate, slick enough for global brands</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 02. About the Client -->
+    <div class="container">
+        <div class="section">
+            <div class="section-header">
+                <div class="section-num">02</div>
+                <h2 class="section-title">About the Client</h2>
+            </div>
+            <p>Box3 Projects is a young, fresh, and forward-thinking construction firm specialising in commercial fit-outs. They deliver Cat A, Cat B, Design & Build, and refurbishment projects. Their client base ranges from law and finance firms to global brands like Nike and Hugo Boss.</p>
+            <p>They pride themselves on genuine client care, which drives a high rate of repeat business. They are not a company chasing quick wins — they invest in relationships, look after their staff, and bring fresh ideas to every project.</p>
+
+            <div class="sub-heading">Brand Personality</div>
+            <div class="personality-tags">
+                <span class="personality-tag">Approachable</span>
+                <span class="personality-tag">Reliable</span>
+                <span class="personality-tag">Innovative</span>
+                <span class="personality-tag">Client-Focused</span>
+                <span class="personality-tag">Modern</span>
+            </div>
+
+            <div class="highlight-box">
+                <h4>💡 What Makes Box3 Different</h4>
+                <ul>
+                    <li>Young team with fresh ideas and genuine care for client needs</li>
+                    <li>High rate of repeat business driven by quality relationships</li>
+                    <li>Strong staff culture — they look after their people</li>
+                    <li>Not here for a quick buck — long-term, trust-based partnerships</li>
+                    <li><strong>"The young/fresh construction firm"</strong> — their current website does not reflect this</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- 03. Current Site Problems -->
+    <div class="container">
+        <div class="section">
+            <div class="section-header">
+                <div class="section-num">03</div>
+                <h2 class="section-title">Current Site Problems</h2>
+            </div>
+            <p>The client has expressed strong dissatisfaction with the existing website. Below is a summary of issues identified directly from the client questionnaire. The new design must resolve every one of these pain points.</p>
+
+            <div class="two-col">
+                <div class="col-card">
+                    <div class="col-title">Issues Identified</div>
+                    <div class="item">
+                        <h4>No Clarity</h4>
+                        <p>No indication of what the company actually does when landing on the site</p>
+                    </div>
+                    <div class="item">
+                        <h4>Visual Quality</h4>
+                        <p>Looks like it was built in PowerPoint — messy and outdated</p>
+                    </div>
+                    <div class="item">
+                        <h4>Harsh Colour</h4>
+                        <p>Black backgrounds feel harsh and uninviting</p>
+                    </div>
+                    <div class="item">
+                        <h4>Bad Icons</h4>
+                        <p>Client dislikes the current icons — described as "weird"</p>
+                    </div>
+                </div>
+                <div class="col-card">
+                    <div class="col-title">More Issues</div>
+                    <div class="item">
+                        <h4>Mobile Broken</h4>
+                        <p>Displays incorrectly on mobile devices</p>
+                    </div>
+                    <div class="item">
+                        <h4>Excessive Rounding</h4>
+                        <p>Heavy border-radius throughout feels dated and out of place</p>
+                    </div>
+                    <div class="item">
+                        <h4>Overall Impression</h4>
+                        <p>"I do not like anything" — direct client quote</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="note">
+                <strong>Key takeaway:</strong> This is a complete departure — nothing from the current site should carry over into the new design other than the logo.
+            </div>
+        </div>
+    </div>
+
+    <!-- 04. Design Goals & Direction -->
+    <div class="container">
+        <div class="section">
+            <div class="section-header">
+                <div class="section-num">04</div>
+                <h2 class="section-title">Design Goals & Direction</h2>
+            </div>
+            <p>The new website must feel like a premium, award-level digital experience that immediately establishes credibility with high-profile clients while also conveying the energy and approachability of a young, modern construction firm.</p>
+
+            <div class="scope-card">
+                <div class="scope-header">
+                    <div class="scope-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                    </div>
+                    <div>
+                        <h3 class="scope-title">Primary Design Objectives</h3>
+                        <p class="scope-subtitle">What the design must achieve</p>
+                    </div>
+                </div>
+                <div class="deliverables">
+                    <div class="deliverable">
+                        <div class="deliverable-check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                        <span><strong>Instant Clarity</strong> — Communicate what Box3 does within the first few seconds</span>
+                    </div>
+                    <div class="deliverable">
+                        <div class="deliverable-check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                        <span><strong>Portfolio First</strong> — Showcase projects as the primary conversion path</span>
+                    </div>
+                    <div class="deliverable">
+                        <div class="deliverable-check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                        <span><strong>Approachable & Professional</strong> — "Excited to work with you" is the target feeling</span>
+                    </div>
+                    <div class="deliverable">
+                        <div class="deliverable-check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                        <span><strong>Awards Quality</strong> — Bold typography, GSAP animations, micro-interactions</span>
+                    </div>
+                    <div class="deliverable">
+                        <div class="deliverable-check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                        <span><strong>Flawless Responsive</strong> — Perfect on every device, every breakpoint</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="highlight-box" style="margin-top: 1.5rem;">
+                <h4>🎯 Target Emotion</h4>
+                <p>A potential client should spend 30 seconds on the site and feel excited to work with Box3. The design should exude confidence, quality, and modernity without feeling cold or corporate.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 05. Visual Direction & Style -->
+    <div class="container">
+        <div class="section">
+            <div class="section-header">
+                <div class="section-num">05</div>
+                <h2 class="section-title">Visual Direction & Style</h2>
+            </div>
+
+            <div class="personality-tags" style="margin-bottom: 1.5rem;">
+                <span class="personality-tag">Modern</span>
+                <span class="personality-tag">Bold</span>
+                <span class="personality-tag">Clean</span>
+                <span class="personality-tag">Confident</span>
+                <span class="personality-tag">Premium</span>
+                <span class="personality-tag">Approachable</span>
+                <span class="personality-tag">Editorial</span>
+                <span class="personality-tag">Architectural</span>
+            </div>
+
+            <div class="card-grid">
+                <div class="card">
+                    <h5>🎨 Colour Direction</h5>
+                    <p>Move away from harsh black backgrounds. Explore softer dark tones (charcoal, off-black), warm neutrals, or light backgrounds with strong accent moments. The client loves their pink brand colour but the site needs more depth. Consider introducing one or two complementary accents alongside the pink.</p>
+                </div>
+                <div class="card">
+                    <h5>🔤 Typography</h5>
+                    <p>Large, expressive headline typography is essential for the awards-level feel. Consider pairing a bold display/serif for headlines with a clean sans-serif for body. Type should feel architectural and confident. Think editorial layouts with generous whitespace.</p>
+                </div>
+                <div class="card">
+                    <h5>📐 Shape Language</h5>
+                    <p>Remove heavy border-radius from the current site. The direction is flat, sharp angles throughout — aligning with the architectural nature of the work. Buttons may retain a very subtle border-radius (2–4px) for usability. Everything else: sharp and geometric.</p>
+                </div>
+                <div class="card">
+                    <h5>📸 Imagery</h5>
+                    <p>High-quality project photography is critical. Case study imagery should be large, cinematic, and given room to breathe. Video content should feature prominently. Consider full-bleed images, layered compositions, and parallax effects.</p>
+                </div>
+            </div>
+
+            <div class="colour-grid">
+                <div class="colour-card">
+                    <h5>Backgrounds</h5>
+                    <p>Softer darks (charcoal, off-black) or warm light tones — not pure black</p>
+                </div>
+                <div class="colour-card">
+                    <h5>Brand Pink</h5>
+                    <p>Keep but refine — slightly darker or more saturated for a premium feel</p>
+                </div>
+                <div class="colour-card">
+                    <h5>Accents</h5>
+                    <p>Introduce 1–2 complementary colours to add depth and flexibility</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 06. Interactions & Animation -->
+    <div class="container">
+        <div class="section">
+            <div class="section-header">
+                <div class="section-num">06</div>
+                <h2 class="section-title">Interactions & Animation</h2>
+            </div>
+            <p>The site should feel alive and responsive. Every interaction should feel intentional and polished. Annotate all animations in your design files.</p>
+
+            <div class="scope-card">
+                <div class="scope-header">
+                    <div class="scope-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                    </div>
+                    <div>
+                        <h3 class="scope-title">Expected Animation Patterns</h3>
+                        <p class="scope-subtitle">Interactions the developer will implement from your designs</p>
+                    </div>
+                </div>
+                <div class="deliverables">
+                    <div class="deliverable">
+                        <div class="deliverable-check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                        <span><strong>GSAP Scroll</strong> — Staggered fades, clip-path reveals, parallax layers on scroll</span>
+                    </div>
+                    <div class="deliverable">
+                        <div class="deliverable-check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                        <span><strong>Page Transitions</strong> — Smooth transitions between pages (Barba.js or similar)</span>
+                    </div>
+                    <div class="deliverable">
+                        <div class="deliverable-check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                        <span><strong>Hover Micro-interactions</strong> — On project cards, buttons, and navigation links</span>
+                    </div>
+                    <div class="deliverable">
+                        <div class="deliverable-check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                        <span><strong>Custom Cursor</strong> — Cursor-follow or custom cursor effects where appropriate</span>
+                    </div>
+                    <div class="deliverable">
+                        <div class="deliverable-check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                        <span><strong>Hero Animation</strong> — Video background, text reveals, or logo-to-values (à la Basha-Franklin)</span>
+                    </div>
+                    <div class="deliverable">
+                        <div class="deliverable-check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                        <span><strong>Gallery/Sliders</strong> — Momentum scrolling case study sliders</span>
+                    </div>
+                    <div class="deliverable">
+                        <div class="deliverable-check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                        <span><strong>Ambient Motion</strong> — Number counters, text marquees, or subtle motion elements</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <h4>📝 Note for Designer</h4>
+                <p>Annotate your designs with interaction notes. For each section or component, include a brief description of the intended animation behaviour so the developer can implement accordingly. Use a dedicated notes layer or Figma comments.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 07. Logo & Branding Constraints -->
+    <div class="container">
+        <div class="section">
+            <div class="section-header">
+                <div class="section-num">07</div>
+                <h2 class="section-title">Logo & Branding Constraints</h2>
+            </div>
+            <p>The existing Box3 Projects logo must be retained. However, the following subtle refinements are permitted:</p>
+
+            <div class="card-grid">
+                <div class="card">
+                    <h5>✂️ Border Radius</h5>
+                    <p>Remove the border-radius on the logo mark — make it sharp and geometric to align with the new site direction.</p>
+                </div>
+                <div class="card">
+                    <h5>🎨 Pink Shade</h5>
+                    <p>The pink colour may be refined slightly — either a shade darker or bolder/more saturated to feel more premium.</p>
+                </div>
+                <div class="card">
+                    <h5>🔒 Structure</h5>
+                    <p>No major structural changes to the logo — it should remain immediately recognisable.</p>
+                </div>
+            </div>
+
+            <div class="note">
+                <strong>Deliverable:</strong> Present any proposed logo refinements as a separate deliverable alongside the main design for client approval.
+            </div>
+        </div>
+    </div>
+
+    <!-- 08. Site Structure -->
+    <div class="container">
+        <div class="section">
+            <div class="section-header">
+                <div class="section-num">08</div>
+                <h2 class="section-title">Recommended Site Structure</h2>
+            </div>
+            <p>The following pages and structure are recommended based on the client questionnaire, competitor analysis, and project goals. Design all key pages and provide a clear navigation model.</p>
+
+            <div class="scope-card">
+                <div class="scope-header">
+                    <div class="scope-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+                    </div>
+                    <div>
+                        <h3 class="scope-title">Core Pages</h3>
+                        <p class="scope-subtitle">All pages to be designed at desktop and mobile breakpoints</p>
+                    </div>
+                </div>
+                <div class="deliverables">
+                    <div class="deliverable">
+                        <div class="deliverable-check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                        <span><strong>Home</strong> — Hero with instant clarity on services. Featured projects. Core values. Social proof.</span>
+                    </div>
+                    <div class="deliverable">
+                        <div class="deliverable-check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                        <span><strong>Projects</strong> — Filterable by sector & service type. Large imagery, video embeds.</span>
+                    </div>
+                    <div class="deliverable">
+                        <div class="deliverable-check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                        <span><strong>Case Study</strong> — Deep-dive with full-bleed images, video, project details, testimonials.</span>
+                    </div>
+                    <div class="deliverable">
+                        <div class="deliverable-check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                        <span><strong>About / Studio</strong> — Story, values, team photos, Box3 culture.</span>
+                    </div>
+                    <div class="deliverable">
+                        <div class="deliverable-check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                        <span><strong>Services</strong> — Cat A, Cat B, Design & Build, Refurbishments. Clear descriptions + project imagery.</span>
+                    </div>
+                    <div class="deliverable">
+                        <div class="deliverable-check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                        <span><strong>Careers</strong> — Job listings with online application forms. Convey culture and team spirit.</span>
+                    </div>
+                    <div class="deliverable">
+                        <div class="deliverable-check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                        <span><strong>Contact</strong> — Clean form, office details, embedded map.</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <h4>⭐ Highlight Service</h4>
+                <p>The client wants <strong>office fit-out</strong> to be the most prominently highlighted service. Cat A, Cat B, D&B, and Refurbishments are the services they most want to be known for.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 09. Features & Integrations -->
+    <div class="container">
+        <div class="section">
+            <div class="section-header">
+                <div class="section-num">09</div>
+                <h2 class="section-title">Features & Integrations</h2>
+            </div>
+            <p>The following features and integrations were requested by the client. Account for these in the UI design.</p>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h4>Content & Portfolio</h4>
+                    <ul class="feature-list">
+                        <li>Case study filtering by sector and service type</li>
+                        <li>Video embedding throughout project pages</li>
+                        <li>Social media feeds integration</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h4>Functional</h4>
+                    <ul class="feature-list">
+                        <li>Job listings / careers page with online applications</li>
+                        <li>Email marketing integration (Mailchimp / Klaviyo)</li>
+                        <li>Contact forms with email notifications</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 10. Client Values & Messaging -->
+    <div class="container">
+        <div class="section">
+            <div class="section-header">
+                <div class="section-num">10</div>
+                <h2 class="section-title">Client Values & Messaging Priority</h2>
+            </div>
+            <p>The client ranked all of the following values equally at priority 1. This means the design should weave all of these themes throughout the site rather than prioritising one over others.</p>
+
+            <table class="values-table">
+                <thead>
+                    <tr>
+                        <th>Value</th>
+                        <th>Priority</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Client-Focused Approach</td><td>1</td></tr>
+                    <tr><td>Quality Craftsmanship / Delivery</td><td>1</td></tr>
+                    <tr><td>Collaborative Methodology</td><td>1</td></tr>
+                    <tr><td>Sustainability / Ethical Practices</td><td>1</td></tr>
+                    <tr><td>Innovation / Unique Solutions</td><td>1</td></tr>
+                    <tr><td>Reliability / On-Time Delivery</td><td>1</td></tr>
+                </tbody>
+            </table>
+
+            <div class="note">
+                <strong>Design implication:</strong> Rather than a hierarchy, all values carry equal weight. Consider a rotating or animated values section (similar to Basha-Franklin's logo-to-values transition) that gives each theme equal visual presence.
+            </div>
+        </div>
+    </div>
+
+    <!-- 11. Competitor Landscape -->
+    <div class="container">
+        <div class="section">
+            <div class="section-header">
+                <div class="section-num">11</div>
+                <h2 class="section-title">Competitor Landscape</h2>
+            </div>
+            <p>The client identified the following companies as their main competitors. Review their websites to understand the baseline standard in the industry, then aim to significantly exceed it.</p>
+
+            <div class="competitor-grid">
+                <div class="competitor-item">Overbury</div>
+                <div class="competitor-item">Parkeray</div>
+                <div class="competitor-item">BW (wearebw.com)</div>
+                <div class="competitor-item">Team Projects</div>
+                <div class="competitor-item">Spec</div>
+                <div class="competitor-item">Structuretone</div>
+                <div class="competitor-item">Modus</div>
+                <div class="competitor-item">Thirdway</div>
+            </div>
+
+            <div class="highlight-box">
+                <h4>🏆 The Goal</h4>
+                <p>Box3's new site shouldn't just compete with these companies — it should be in a completely different league visually. These competitors set the industry baseline; we're aiming for awards-level quality that makes Box3 the standout in their space.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 12. Design Inspiration -->
+    <div class="container">
+        <div class="section">
+            <div class="section-header">
+                <div class="section-num">12</div>
+                <h2 class="section-title">Design Inspiration References</h2>
+            </div>
+            <p>The following websites have been identified as design references. Each brings specific qualities the designer should draw from.</p>
+
+            <div class="sub-heading">Client-Selected References</div>
+
+            <div class="inspiration-grid">
+                <div class="inspiration-card">
+                    <div class="inspiration-header">
+                        <h5>Storey Project</h5>
+                        <div class="inspiration-url">storeyproject.com</div>
+                    </div>
+                    <div class="inspiration-body">
+                        <p>Client specifically cited the case study layout and use of video content. Strong project presentation with dynamic scroll animations and clear brand identity.</p>
+                        <div class="inspiration-tags">
+                            <span class="tag">Case Studies</span>
+                            <span class="tag">Video Content</span>
+                            <span class="tag">Dynamic</span>
+                        </div>
+                        <a href="https://www.storeyproject.com/" target="_blank" class="inspiration-link">Visit Site →</a>
+                    </div>
+                </div>
+
+                <div class="inspiration-card">
+                    <div class="inspiration-header">
+                        <h5>Basha-Franklin</h5>
+                        <div class="inspiration-url">basha-franklin.com</div>
+                    </div>
+                    <div class="inspiration-body">
+                        <p>Client loves the hero page and how the logo transitions into their core values. Premium feel, next-generation interiors practice. Key reference for the overall tone.</p>
+                        <div class="inspiration-tags">
+                            <span class="tag">Hero Experience</span>
+                            <span class="tag">Logo Animation</span>
+                            <span class="tag">Premium</span>
+                        </div>
+                        <a href="https://www.basha-franklin.com/" target="_blank" class="inspiration-link">Visit Site →</a>
+                    </div>
+                </div>
+
+                <div class="inspiration-card">
+                    <div class="inspiration-header">
+                        <h5>BW</h5>
+                        <div class="inspiration-url">wearebw.com</div>
+                    </div>
+                    <div class="inspiration-body">
+                        <p>Client admires how you know what they do within the first few seconds. They come across as fun whilst professional — exactly the balance Box3 wants to strike.</p>
+                        <div class="inspiration-tags">
+                            <span class="tag">Instant Clarity</span>
+                            <span class="tag">Fun & Professional</span>
+                            <span class="tag">Identity</span>
+                        </div>
+                        <a href="https://wearebw.com/" target="_blank" class="inspiration-link">Visit Site →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sub-heading">Additional References (from Developer)</div>
+
+            <div class="inspiration-grid">
+                <div class="inspiration-card">
+                    <div class="inspiration-header">
+                        <h5>OH Architecture</h5>
+                        <div class="inspiration-url">oharchitecture.com.au</div>
+                    </div>
+                    <div class="inspiration-body">
+                        <p>Editorial layout with stunning featured project presentation and scroll-driven storytelling. Excellent example of letting high-quality work speak for itself.</p>
+                        <div class="inspiration-tags">
+                            <span class="tag">Editorial</span>
+                            <span class="tag">Scroll Storytelling</span>
+                            <span class="tag">Full-Bleed</span>
+                        </div>
+                        <a href="https://www.oharchitecture.com.au/" target="_blank" class="inspiration-link">Visit Site →</a>
+                    </div>
+                </div>
+
+                <div class="inspiration-card">
+                    <div class="inspiration-header">
+                        <h5>GKC</h5>
+                        <div class="inspiration-url">gkc.ca/en</div>
+                    </div>
+                    <div class="inspiration-body">
+                        <p>Bold typography, clean grid systems, and strong use of whitespace. A masterclass in typographic hierarchy and spatial composition.</p>
+                        <div class="inspiration-tags">
+                            <span class="tag">Bold Typography</span>
+                            <span class="tag">Grid Systems</span>
+                            <span class="tag">Whitespace</span>
+                        </div>
+                        <a href="https://gkc.ca/en" target="_blank" class="inspiration-link">Visit Site →</a>
+                    </div>
+                </div>
+
+                <div class="inspiration-card">
+                    <div class="inspiration-header">
+                        <h5>Blank</h5>
+                        <div class="inspiration-url">blank.su</div>
+                    </div>
+                    <div class="inspiration-body">
+                        <p>Minimal aesthetic with sharp micro-interactions and geometric design language. Strong reference for the sharp, no-border-radius direction.</p>
+                        <div class="inspiration-tags">
+                            <span class="tag">Minimal</span>
+                            <span class="tag">Micro-Interactions</span>
+                            <span class="tag">Geometric</span>
+                        </div>
+                        <a href="https://blank.su/" target="_blank" class="inspiration-link">Visit Site →</a>
+                    </div>
+                </div>
+
+                <div class="inspiration-card">
+                    <div class="inspiration-header">
+                        <h5>Warren & Mahoney</h5>
+                        <div class="inspiration-url">wam.studio</div>
+                    </div>
+                    <div class="inspiration-body">
+                        <p>Dynamic homepage with rotating values messaging and large-scale project photography. Shows how to communicate multiple brand values with equal weight.</p>
+                        <div class="inspiration-tags">
+                            <span class="tag">Dynamic Hero</span>
+                            <span class="tag">Values Rotation</span>
+                            <span class="tag">Photography</span>
+                        </div>
+                        <a href="https://wam.studio/" target="_blank" class="inspiration-link">Visit Site →</a>
+                    </div>
+                </div>
+
+                <div class="inspiration-card">
+                    <div class="inspiration-header">
+                        <h5>Mizu Consult</h5>
+                        <div class="inspiration-url">mizuconsult.com</div>
+                    </div>
+                    <div class="inspiration-body">
+                        <p>Modern consulting aesthetic that balances professionalism with warmth. Good reference for the approachable yet credible tone Box3 wants.</p>
+                        <div class="inspiration-tags">
+                            <span class="tag">Consulting</span>
+                            <span class="tag">Professional</span>
+                            <span class="tag">Warm</span>
+                        </div>
+                        <a href="https://www.mizuconsult.com/" target="_blank" class="inspiration-link">Visit Site →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="highlight-box" style="margin-top: 1.5rem;">
+                <h4>Our Approach</h4>
+                <p>These references provide direction, not a template. The final design should be distinctly Box3 — cherry-picking the best interaction patterns, layout strategies, and tonal qualities from these examples and reimagining them for Box3's brand and audience.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 13. Client Questionnaire -->
+    <div class="container">
+        <div class="section">
+            <div class="section-header">
+                <div class="section-num">13</div>
+                <h2 class="section-title">Client Questionnaire — Full Responses</h2>
+            </div>
+            <p>Below are the raw, unedited responses from the client strategy questionnaire for full context.</p>
+
+            <div class="qa-grid">
+                <div class="qa-item">
+                    <div class="qa-label">Inspiring Websites</div>
+                    <div class="qa-value">storeyproject.com — Case study layout and videos. basha-franklin.com — Hero page and logo-to-values transition. wearebw.com — Instant clarity on what they do, fun yet professional.</div>
+                </div>
+                <div class="qa-item">
+                    <div class="qa-label">Design Dislikes</div>
+                    <div class="qa-value">Their own current site.</div>
+                </div>
+                <div class="qa-item">
+                    <div class="qa-label">Ideal Client</div>
+                    <div class="qa-value">Architects, designers, project managers. Must feel professional for law/finance clients, but also slick and modern for brands like Nike and Hugo Boss.</div>
+                </div>
+                <div class="qa-item">
+                    <div class="qa-label">Primary Call to Action</div>
+                    <div class="qa-value">View projects / portfolio.</div>
+                </div>
+                <div class="qa-item">
+                    <div class="qa-label">What They Love About Current Branding</div>
+                    <div class="qa-value">The pink logo. Open to introducing one or two more colours. Finds the black on the current site very harsh.</div>
+                </div>
+                <div class="qa-item">
+                    <div class="qa-label">Current Site Issues</div>
+                    <div class="qa-value">No clue what the company does. Messy. Broken on mobile. Looks like PowerPoint. Black boxes are harsh. Weird icons. "I do not like anything."</div>
+                </div>
+                <div class="qa-item">
+                    <div class="qa-label">Brand Personality</div>
+                    <div class="qa-value">Approachable, Reliable, Innovative, Client-Focused, Modern. "The young/fresh construction firm."</div>
+                </div>
+                <div class="qa-item">
+                    <div class="qa-label">Target Feeling (30 Seconds)</div>
+                    <div class="qa-value">Excited to work with you.</div>
+                </div>
+                <div class="qa-item">
+                    <div class="qa-label">Top Service to Highlight</div>
+                    <div class="qa-value">Fit-out of offices.</div>
+                </div>
+                <div class="qa-item">
+                    <div class="qa-label">Known-For Services</div>
+                    <div class="qa-value">Cat A, Cat B, D&B, Refurbishments.</div>
+                </div>
+                <div class="qa-item">
+                    <div class="qa-label">What Makes Box3 Different</div>
+                    <div class="qa-value">Young, fun, fresh ideas. Care about client needs. High repeat business. Not here for a quick buck.</div>
+                </div>
+                <div class="qa-item">
+                    <div class="qa-label">Competitors</div>
+                    <div class="qa-value">Overbury, Parkeray, BW, Team Projects, Spec, Structuretone, Modus, Thirdway.</div>
+                </div>
+                <div class="qa-item">
+                    <div class="qa-label">Features Needed</div>
+                    <div class="qa-value">Careers/job listings, email marketing integration, social feeds, video embedding, case study filtering.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 14. Deliverables -->
+    <div class="container">
+        <div class="section">
+            <div class="section-header">
+                <div class="section-num">14</div>
+                <h2 class="section-title">Design Deliverables</h2>
+            </div>
+            <p>The designer is expected to deliver the following:</p>
+
+            <div class="scope-card">
+                <div class="scope-header">
+                    <div class="scope-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    </div>
+                    <div>
+                        <h3 class="scope-title">Required Deliverables</h3>
+                        <p class="scope-subtitle">All items must be completed and handed off</p>
+                    </div>
+                </div>
+                <div class="deliverables">
+                    <div class="deliverable">
+                        <div class="deliverable-check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                        <span><strong>Moodboard / Style Tile</strong> — Colour palette, typography, imagery direction, UI samples for sign-off</span>
+                    </div>
+                    <div class="deliverable">
+                        <div class="deliverable-check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                        <span><strong>Desktop Designs</strong> — All pages: Home, Projects, Case Study, About, Services, Careers, Contact</span>
+                    </div>
+                    <div class="deliverable">
+                        <div class="deliverable-check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                        <span><strong>Mobile Designs</strong> — Fully responsive mobile versions of every page</span>
+                    </div>
+                    <div class="deliverable">
+                        <div class="deliverable-check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                        <span><strong>Animation Annotations</strong> — Hover states, scroll animations, transitions, micro-interactions per section</span>
+                    </div>
+                    <div class="deliverable">
+                        <div class="deliverable-check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                        <span><strong>Component Library</strong> — Buttons, cards, forms, nav, footer with all states (default, hover, active, disabled)</span>
+                    </div>
+                    <div class="deliverable">
+                        <div class="deliverable-check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                        <span><strong>Logo Refinement (Optional)</strong> — Subtle border-radius and pink shade adjustments, presented separately</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 15. Design Guidelines -->
+    <div class="container">
+        <div class="section">
+            <div class="section-header">
+                <div class="section-num">15</div>
+                <h2 class="section-title">Design Guidelines</h2>
+            </div>
+            <p>Follow these guidelines to ensure clean developer handoff and alignment with the project vision.</p>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h4>Figma Setup</h4>
+                    <ul class="feature-list">
+                        <li>Design with auto-layout and components for clean handoff</li>
+                        <li>Use a 12-column grid (1440px desktop, 375px mobile)</li>
+                        <li>Name all layers and components clearly</li>
+                        <li>Use placeholder copy that reflects real tone — avoid lorem ipsum</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h4>Visual Rules</h4>
+                    <ul class="feature-list">
+                        <li>Flat, sharp angles throughout — no border-radius on containers, cards, images</li>
+                        <li>Buttons may have 2–4px radius maximum</li>
+                        <li>Think in scroll sequences — design sections as they animate into view</li>
+                        <li>Annotate all interactions using a notes layer or Figma comments</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="highlight-box" style="margin-top: 1rem;">
+                <h4>🔑 Key Reminder</h4>
+                <p>The developer will be building directly from your Figma files. Clean, well-organised design files with clear animation annotations are essential. If something should animate, describe how — don't leave it to interpretation.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p class="footer-message">This brief contains everything needed to begin the design phase. Questions or clarifications should be directed to Autara Studio before starting work.</p>
+        
+        <div class="footer-divider"></div>
+        
+        <div class="contact-grid">
+            <div class="contact-card">
+                <div class="contact-label">Email</div>
+                <div class="contact-value"><a href="mailto:matt@autara.studio">matt@autara.studio</a></div>
+            </div>
+        </div>
+
+        <div class="footer-brand">
+            <div class="footer-logo">Autara Studio</div>
+            <div class="footer-link">Design Brief — BOX3 Projects — February 2026</div>
+        </div>
+    </div>
+
+</body>
+</html>
